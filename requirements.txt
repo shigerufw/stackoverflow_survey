@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+seaborn
+plotly
+jupyterlab
+ipykernel
+python-dotenv
+pytest
+black
+flake8
