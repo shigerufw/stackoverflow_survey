@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.DS_Store
+
+# local agentic layer
+.agents/
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+.claude/
+.cursor/
+.opencode/
+# data: keep folders, ignore contents
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+!data/**/.gitkeep
+*.csv
+*.zip
+*.parquet
+models/*.pkl
+models/*.joblib
