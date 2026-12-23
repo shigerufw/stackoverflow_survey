@@ -124,6 +124,12 @@ JOB_DIFF_AI_COLS: Tuple[str, ...] = (
     "JobDifficultyAI_7",
 )
 
+# ContextProblems options that state there is no problem, so they are not counted
+NO_CONTEXT_PROBLEM_OPTIONS: Tuple[str, ...] = (
+    "I usually have the context I need",
+    "Not applicable",
+)
+
 AI_SAT_COLS: Tuple[str, ...] = tuple(f"AISat_{i}" for i in range(1, 8))
 AI_IMPACT_COLS: Tuple[str, ...] = tuple(f"AIImpact_{i}" for i in range(1, 8))
 
@@ -188,6 +194,15 @@ def _row_mean_mapped(
     return mapped.mean(axis=1)
 
 
+def _any_yes(df: pd.DataFrame, cols: Tuple[str, ...]) -> pd.Series:
+    """Return 1 where any of the AI follow-up columns was answered "Yes, ..."."""
+    present_cols = [c for c in cols if c in df.columns]
+    flags = pd.Series(False, index=df.index)
+    for col in present_cols:
+        flags |= df[col].astype("string").str.startswith("Yes").fillna(False)
+    return flags.astype(int)
+
+
 def engineer_happiness_features(X_raw: pd.DataFrame) -> pd.DataFrame:
     """Create deterministic row-level engineered, ordinal, and binary-signal features.
 
@@ -248,14 +263,9 @@ def engineer_happiness_features(X_raw: pd.DataFrame) -> pd.DataFrame:
         if "KnowMgmtAdmired" in X_raw.columns
         else 0
     )
-    ease_cols = [c for c in JOB_EASE_AI_COLS if c in X_raw.columns]
-    diff_cols = [c for c in JOB_DIFF_AI_COLS if c in X_raw.columns]
-    out["ai_helped_ease_job"] = (
-        X_raw[ease_cols].notna().any(axis=1).astype(int) if ease_cols else 0
-    )
-    out["ai_caused_job_difficulty"] = (
-        X_raw[diff_cols].notna().any(axis=1).astype(int) if diff_cols else 0
-    )
+    # "No, AI was not a reason" and "I'm not sure" must not count as AI involvement
+    out["ai_helped_ease_job"] = _any_yes(X_raw, JOB_EASE_AI_COLS)
+    out["ai_caused_job_difficulty"] = _any_yes(X_raw, JOB_DIFF_AI_COLS)
 
     # 5. Multi-select breadth counts & key domain binary flags
     langs = X_raw.get("LanguagesHaveWorkedWith", pd.Series(np.nan, index=X_raw.index))
@@ -270,7 +280,9 @@ def engineer_happiness_features(X_raw: pd.DataFrame) -> pd.DataFrame:
     out["num_clouds"] = count_multiselect_items(clouds)
     out["num_databases"] = count_multiselect_items(dbs)
     out["num_ai_agents"] = count_multiselect_items(agents)
-    out["num_context_problems"] = count_multiselect_items(ctx_probs)
+    out["num_context_problems"] = count_multiselect_items(
+        ctx_probs, exclude=NO_CONTEXT_PROBLEM_OPTIONS
+    )
     out["uses_big3_cloud"] = (
         clouds.astype(str)
         .str.contains("Amazon Web Services|Microsoft Azure|Google Cloud", na=False)

@@ -2,7 +2,7 @@
 
 > **Notebook:** [`notebooks/03_data_preparation.ipynb`](../../notebooks/03_data_preparation.ipynb)  
 > **Reusable Modules:** [`src/stackoverflow_survey/features.py`](../../src/stackoverflow_survey/features.py), [`src/stackoverflow_survey/preprocessing.py`](../../src/stackoverflow_survey/preprocessing.py)  
-> **Unit Tests:** [`tests/test_preprocessing.py`](../../tests/test_preprocessing.py) (`9/9` total tests passing; `black` & `flake8` clean)
+> **Unit Tests:** [`tests/test_preprocessing.py`](../../tests/test_preprocessing.py) (`16/16` total tests passing; `black` & `flake8` clean)
 
 ---
 
@@ -50,7 +50,7 @@ Instead of blindly discarding columns with `30%–85%` missing values, we tested
 
 - **`ConvertedCompYearly` (`32.1%` null):** Non-reporters are **`+3.3 pp` happier** (`24.5%` vs. `21.2%`, $\Delta = -0.15$ `JobSat`). We retain **both** clipped `log1p(ConvertedCompYearly)` (median-imputed) **and** a binary `reported_compensation` indicator.
 - **`AIDaily` (`48.9%` null), `LLMAdmired` (`66.0%` null), `KnowMgmtAdmired` (`79.2%` null):** Present cohorts average `+0.18` to `+0.21` higher `JobSat` — preserved via binary flags (`uses_ai_daily`, `has_admired_llm`, `has_admired_knowmgmt`).
-- **Conditional AI Follow-Ups (`JobEaseAI_*` / `JobDifficultyAI_*`, `80–94%` null):** Collapsed into two clean binary flags (`ai_helped_ease_job`, `ai_caused_job_difficulty`) capturing `+0.48/+0.51` positive shifts and `-0.31` negative shifts without adding 14 ultra-sparse columns.
+- **Conditional AI Follow-Ups (`JobEaseAI_*` / `JobDifficultyAI_*`, `80–94%` null):** Collapsed into `ai_helped_ease_job` and `ai_caused_job_difficulty`, which are `1` **only for a "Yes" answer**. The `+0.48/+0.51` and `-0.31` shifts in the chart reflect whether the follow-up was *asked* (driven by `JobEase` / `JobDifficulty`), not AI: among those asked, "Yes" and "No" have nearly the same `% Happy` (`26.3%` vs. `25.7%` for ease; `18.6%` vs. `21.4%` for difficulty).
 - **Sparse Likert Matrix Blocks (`AISat_1..7` & `AIImpact_1..7`, `42–45%` null):** Mapped to numeric scales (`-2..+2` and `-1..+2`) and averaged row-wise into `mean_ai_sat_score` and `mean_ai_impact_score` (median-imputed with missingness indicators inside `ColumnTransformer`).
 
 ---
@@ -81,23 +81,24 @@ Instead of blindly discarding columns with `30%–85%` missing values, we tested
 ## 5. Summary of Transformations & Leak-Free Pipeline
 
 > **Technique Note — Leak-Free `ColumnTransformer` & Stratified Train/Test Split:**
-> - **How it works:** We split the dataset `80/20` *first* using **stratified sampling** (preserving identical Happy / Complacent / Not Happy proportions in both splits), then fit every data-dependent transformer (`SimpleImputer`, `StandardScaler`, `RareCategoryGrouper`, `MultiSelectTopKEncoder`) **strictly on `X_train`** and only call `.transform()` on `X_test`.
+> - **How it works:** We split the dataset `60/20/20` *first* using **stratified sampling** (preserving identical Happy / Complacent / Not Happy proportions in both splits), then fit every data-dependent transformer (`SimpleImputer`, `StandardScaler`, `RareCategoryGrouper`, `MultiSelectTopKEncoder`) **strictly on `X_train`** and only call `.transform()` on `X_val` and `X_test`.
 > - **Why we use it:** Fitting imputers, scalers, or category-frequency cutoffs on the full dataset leaks test-set information into training and inflates evaluation scores. Adding `add_indicator=True` on numeric imputation also lets the model learn whether a missing value itself is informative.
-> - **What we are guaranteeing:** A clean, reproducible, zero-NaN numeric matrix (`270` features) with zero data leakage and unbiased test metrics in Phase 4–5.
+> - **What we are guaranteeing:** A clean, reproducible, zero-NaN numeric matrix (`263` features) with zero data leakage and unbiased test metrics in Phase 4–5.
 
 All transformations are implemented in `src/stackoverflow_survey/features.py` and `src/stackoverflow_survey/preprocessing.py`:
 
 | Feature Group | Count (Input) | Transformation & Rationale |
 |---|---:|---|
-| **Numeric & Ordinal** (`NUMERIC_FEATURES`) | 19 | Clip extreme bounds (`ConvertedCompYearly` `$1k–$500k` + `log1p`; `WorkExp` `0–55`; `ToolCount` `0–50`); convert `YearsCode` into `pre_career_coding_yrs = YearsCode - WorkExp` to reduce collinearity; map ordered strings (`OrgSize`, `Age`, `Education`, `AIDaily`, `AISentiment`, `AIComplex`, `ContextFreq`); collapse `AISat_1..7` & `AIImpact_1..7` into row means; `SimpleImputer(strategy="median", add_indicator=True)` + `StandardScaler()` fit strictly on `X_train`. |
+| **Numeric & Ordinal** (`NUMERIC_FEATURES`) | 19 | Clip extreme bounds (`ConvertedCompYearly` `$1k–$500k` + `log1p`; `WorkExp` `0–55`; `ToolCount` `0–50`); convert `YearsCode` into `pre_career_coding_yrs = YearsCode - WorkExp` to reduce collinearity; map ordered strings (`OrgSize`, `Age`, `Education`, `AIDaily`, `AISentiment`, `AIComplex`, `ContextFreq`); `num_context_problems` excludes "I usually have the context I need" and "Not applicable"; collapse `AISat_1..7` & `AIImpact_1..7` into row means; `SimpleImputer(strategy="median", add_indicator=True)` + `StandardScaler()` fit strictly on `X_train`. |
 | **Binary Signals** (`BINARY_SIGNAL_FEATURES`) | 9 | Deterministic `0/1` indicators preserving high-null signal (`reported_compensation`, `uses_ai_daily`, `answered_ai_block`, `has_admired_llm`, `has_admired_knowmgmt`, `ai_helped_ease_job`, `ai_caused_job_difficulty`, `uses_big3_cloud`, `uses_coding_agent`). |
 | **Nominal Categoricals** (`NOMINAL_FEATURES`) | 14 | `RareCategoryGrouper(min_count=50)` (fit strictly on `X_train`; maps `NaN -> "Missing"` and infrequent/unseen categories `-> "Other"`) followed by `OneHotEncoder(handle_unknown="ignore")` (**without `drop="first"`** so L2 regularization treats all categories symmetrically, tree splits & Permutation Importance remain directly interpretable, and unseen categories never collide with a dropped reference level). |
 | **Multi-Select (`;`)** (`MULTISELECT_FEATURES`) | 4 | `MultiSelectTopKEncoder(top_k=10)` fit strictly on `X_train` for `LanguagesHaveWorkedWith`, `CloudPlatHaveWorkedWith`, `LLMHaveWorkedWith`, and `AICodeAgentHaveWorkedWith` (40 binary columns; `NaN -> 0`). |
 
 ### Final Prepared Dataset Verification
-- **Stratified 80/20 Split** (stratified on 3-tier `jobsat_tier`, `random_state=42`):
-  - **Train:** `15,100` rows × `270` numeric features (`0` NaNs, `22.25%` Happy, `32.64%` Not Happy).
-  - **Test:** `3,776` rows × `270` numeric features (`0` NaNs, `22.25%` Happy, `32.65%` Not Happy).
+- **Stratified 60/20/20 Train / Validation / Test Split** (stratified on 3-tier `jobsat_tier`, `random_state=42`):
+  - **Training (`X_train`, `y_train`):** `11,325` rows (`60%`, `0` NaNs, `22.25%` Happy, `32.64%` Not Happy) — model fitting & CV.
+  - **Validation (`X_val`, `y_val`):** `3,775` rows (`20%`, `0` NaNs, `22.25%` Happy, `32.64%` Not Happy) — model selection, hyperparameter & threshold tuning.
+  - **Held-Out Test (`X_test`, `y_test`):** `3,776` rows (`20%`, `0` NaNs, `22.25%` Happy, `32.65%` Not Happy) — strictly untouched until Phase 5 Evaluation.
 
 ---
 
@@ -105,8 +106,10 @@ All transformations are implemented in `src/stackoverflow_survey/features.py` an
 
 Before modeling, we explicitly audited our findings for **confounding** and **residual leakage** (*correlation $\neq$ causation*):
 
+![Sanity, Confounding, and Single-Feature Leakage Audit](../../reports/figures/prep_04_confounding_and_leakage_audit.png)
+
 1. **`reported_compensation` Is Partially Confounded by `Employment`:** Overall, non-reporters appear `+3.3 pp` happier, but restricting to `Employed` developers only shrinks that gap to **`+1.3 pp`** (`21.1%` vs. `19.8%`). Freelancers/self-employed developers (`n = 3,260`) are much happier (`32.5%`) and report annual salary far less often (`52.6%` vs. `72.3%`). We keep `Employment` explicitly in `X` and never interpret salary non-reporting as causal.
 2. **The `OrgSize` Paradox Survives Controlling for Experience:** Even restricted strictly to veterans (`WorkExp >= 16 yrs`), solo developers (`39.6%` Happy, `n = 883`) remain nearly **2× as happy** as `10,000+` enterprise developers (`21.7%`, `n = 1,140`). *Causality caveat:* Self-selection likely contributes (experienced developers who value autonomy and have strong client pipelines choose solo work).
 3. **`TechBudget` and `AISentiment` Carry Independent Signal:** Within every budget tier, `Very favorable` AI developers are substantially happier (`21.3%` vs. `7.8%` when budgets decreased; `39.4%` vs. `24.6%` when budgets increased). *Causality caveat:* Positive AI sentiment may reflect unobserved traits (career optimism, healthy team culture) rather than AI directly causing happiness.
-4. **Zero Residual Leakage Confirmed:** A single-feature ROC-AUC scan across all `270` preprocessed features on `X_train` found a maximum single-feature AUC of **`0.5757`** (`num__ai_sentiment_ord`)—confirming no hidden skip-logic leakage remains.
-5. **Phase 4 Structural-Only Ablation Plan:** Because `JobEase` and `JobDifficulty` are contemporaneous self-reported perceptions (potential reverse causality), Phase 4 (`feat/modeling`) will train and evaluate **both** the full 270-feature pipeline and a **Structural-Only ablation** (excluding `JobEase` and `JobDifficulty`) for complete transparency.
+4. **Zero Residual Leakage Confirmed:** A single-feature ROC-AUC scan across all `263` preprocessed features on `X_train` found a maximum single-feature AUC of **`0.5774`** (`num__ai_sentiment_ord`)—confirming no hidden skip-logic leakage remains.
+5. **Phase 4 Structural-Only Ablation Plan:** Because `JobEase` and `JobDifficulty` are contemporaneous self-reported perceptions (potential reverse causality), Phase 4 (`feat/modeling`) will train and evaluate **both** the full 263-feature pipeline and a **Structural-Only ablation** (excluding `JobEase` and `JobDifficulty`) for complete transparency.
