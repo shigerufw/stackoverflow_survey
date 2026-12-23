@@ -1,6 +1,6 @@
 # Phase 3: Data Preparation (CRISP-DM)
 
-> **Notebook:** [`notebooks/03_data_preparation.ipynb`](../../notebooks/03_data_preparation.ipynb)  
+> **Notebook:** [`notebooks/02_data_preparation.ipynb`](../../notebooks/02_data_preparation.ipynb)  
 > **Reusable Modules:** [`src/stackoverflow_survey/features.py`](../../src/stackoverflow_survey/features.py), [`src/stackoverflow_survey/preprocessing.py`](../../src/stackoverflow_survey/preprocessing.py)  
 > **Unit Tests:** [`tests/test_preprocessing.py`](../../tests/test_preprocessing.py) (`16/16` total tests passing; `black` & `flake8` clean)
 
