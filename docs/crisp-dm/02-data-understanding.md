@@ -45,6 +45,8 @@ Local CSV distributions match Stack Overflow's official 2026 published figures w
 ## 3. Target Variable Deep Dive (`ConvertedCompYearly`)
 
 ### 3.1 Raw Outliers & Population Filtering
+> **Technique Note — `log1p` Transformation:** `log1p(x) = ln(1 + x)` compresses extreme right-skewed values (like salaries spanning `$1k` to `$500k`) onto a roughly symmetric multiplicative scale where equal percentage jumps look equal. We use it because raw compensation is heavily right-skewed (`skew = 1.66`), and we want to check whether log-scaling stabilizes variance for exploration and modeling.
+
 - **Raw `ConvertedCompYearly` (`n = 13,507`):** Ranges from `$1` to `$31,919,350` (`506` rows `< $1,000`; `104` rows `> $500,000`; `26` rows `> $1,000,000`), confirming the schema warning that chart eligibility filters are not applied.
 - **Filtered Modeling Cohort (`n = 12,023`):**
   - `Employment` $\in$ `{"Employed", "Independent contractor, freelancer, or self-employed"}`
@@ -66,6 +68,8 @@ Comparing active coders who reported compensation (`n = 12,402` with non-missing
 
 ### Insight 1 — The Autonomy vs. Paycheck Trade-Off (`OrgSize` Paradox)
 
+> **Technique Note — Mann-Whitney U Test:** A non-parametric rank-based test that compares whether one group's values tend to be systematically higher than another's without assuming a bell-curve (normal) distribution. We use it instead of a standard t-test because developer compensation is strongly right-skewed with outliers. Here, we test whether the median pay gap between solo developers (`Just me`) and mega-corp developers (`10,000+`) is statistically real rather than random sampling noise.
+
 ![The Autonomy vs. Paycheck Trade-Off: Pay Rises with Org Size, Happiness Falls](../../reports/figures/eda_03_orgsize_pay_vs_happiness.png)
 
 | Organization Size | `n` | Median Comp (USD) | Median `WorkExp` | Happy at Work (`JobSat` 9–10) |
@@ -84,6 +88,8 @@ Comparing active coders who reported compensation (`n = 12,402` with non-missing
 ---
 
 ### Insight 2 — The Seniority–AI Paradox & Daily AI Usage
+
+> **Technique Note — Chi-Square Test of Independence ($\chi^2$):** Compares the observed counts in a contingency table (here, experience band × AI favorable yes/no) against the counts expected if the two variables were completely unrelated. We use it because both variables are categorical, and we want to prove whether higher AI favorability among senior developers is a genuine population pattern rather than coincidence.
 
 ![Seniority-AI Paradox and Daily AI Usage vs. Median Compensation](../../reports/figures/eda_04_seniority_ai_paradox.png)
 
@@ -115,6 +121,8 @@ Comparing active coders who reported compensation (`n = 12,402` with non-missing
 ## 5. Deeper Correlation & Driver Analysis
 
 ### 5.1 Spearman Correlation Matrix (Numeric & Ordinal Features)
+
+> **Technique Note — Spearman Rank Correlation ($\rho$):** Replaces raw values with their ranks before measuring correlation (`-1` to `+1`), capturing any consistent upward or downward (monotonic) trend—even if it is non-linear. We use it instead of Pearson correlation because survey features mix skewed numerics (`ToolCount`, `WorkExp`) with ordered scales (`OrgSize`, `AISentiment`, `JobSat`). We are finding out which numeric and ordinal variables move most strongly with **pay** vs. **job satisfaction**.
 
 ![Spearman Correlation Matrix — 2026 Active Developer Cohort](../../reports/figures/eda_06_correlation_heatmap.png)
 

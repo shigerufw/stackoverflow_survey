@@ -98,11 +98,8 @@ The 212 columns span 6 survey blocks:
 | **Expected Signal** | **Strong** ($R^2 \approx 0.55\text{–}0.70$ on log-USD from `Country`, `WorkExp`, `OrgSize`, `Role`, `WorkSetting`, tech & AI stack) | **Moderate** (ROC-AUC $\approx 0.68\text{–}0.76$; subjective target, sensitive to workplace friction cols) |
 | **Blog Post Appeal (Q1 & Q4)** | **Highest** — concrete USD figures and intuitive % salary shifts for counterfactual scenarios | High 2026 topicality (why happiness fell to 22.2% amid AI boom), though counterfactual deltas are probabilities |
 
-**Recommended Strategy (to be confirmed after Phase 2 EDA):**
-1. **Primary ML Model — Option A (Compensation Regression):** Predict `log1p(ConvertedCompYearly)` for employed, full-time professional developers. Back-transform predictions via `expm1()` for USD-denominated interpretability.
-2. **Rubric-Proofing Companion Evaluation:** Because Udacity's instructions mention *"overall accuracy, recall, and other evaluation scores"*, include **either**:
-   - A lightweight companion binary classifier on the exact same feature pipeline predicting **Top-Quartile Earner** (`ConvertedCompYearly >= Q75`), reporting **Accuracy, Precision, Recall, F1, and ROC-AUC** alongside regression metrics, **OR**
-   - Pivot to **Option B (`JobSat`)** if Phase 2 EDA reveals stronger/cleaner signal or greater storytelling interest after inspecting the raw 2026 distributions.
+**Recommended Strategy (Updated after Phase 2 EDA):**
+- **Primary ML Model — Developer Happiness Classification (`JobSat`):** Following our Phase 2 EDA findings (which revealed strong, surprising drivers of `JobSat` across `JobEase`, `JobDifficulty`, `TechBudget`, `AISentiment`, `ContextFreq`, and `OrgSize`, plus a larger `n = 18,876` sample where `ConvertedCompYearly` becomes an independent feature), we adopt **Option B (`y_happy = JobSat >= 9`, 22.2% Happy)** as the primary target `y`—natively matching Udacity's classification metrics (Accuracy, Precision, **Recall**, F1, ROC-AUC). We also retain `y_unhappy = (JobSat <= 6)` and continuous `JobSat` (`0–10`) as companion robustness checks.
 
 ### 4.2 Candidate Feature Groups (2026 Exact Columns)
 - **Experience & Demographics:** `WorkExp`, `YearsCode`, `Age`, `Education`, `Country` (rare countries grouped into `"Other"` or cross-fitted `TargetEncoder`), `CodeMain`.
