@@ -143,10 +143,22 @@ def build_happiness_preprocessor(
 def split_happiness_data(
     X: pd.DataFrame,
     targets: pd.DataFrame,
+    val_size: float = 0.2,
     test_size: float = 0.2,
     random_state: int = 42,
-) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Stratified train/test split preserving exact 3-tier JobSat proportions.
+) -> Tuple[
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+]:
+    """Stratified 3-way split into Train / Validation / Test (default 60/20/20).
+
+    Preserves exact 3-tier `JobSat` proportions (`Happy`, `Complacent`,
+    `Not Happy`) across `X_train`/`y_train`, `X_val`/`y_val`, and
+    `X_test`/`y_test`.
 
     Parameters
     ----------
@@ -155,25 +167,42 @@ def split_happiness_data(
     targets : pd.DataFrame
         Target DataFrame containing `jobsat_tier` (`Happy`, `Complacent`,
         `Not Happy`).
+    val_size : float, default 0.2
+        Fraction of total rows reserved for validation (`X_val`, `y_val`).
     test_size : float, default 0.2
-        Fraction of rows reserved for the held-out test set.
+        Fraction of total rows reserved for held-out test (`X_test`, `y_test`).
     random_state : int, default 42
         Random seed for reproducibility.
 
     Returns
     -------
-    X_train, X_test, y_train, y_test : Tuple[pd.DataFrame, ...]
-        Stratified train and test splits.
+    X_train, X_val, X_test, y_train, y_val, y_test : Tuple[pd.DataFrame, ...]
+        Stratified train, validation, and held-out test splits.
     """
     stratify_col = (
         targets["jobsat_tier"]
         if "jobsat_tier" in targets.columns
         else targets["y_happy"]
     )
-    return train_test_split(
+    X_train_val, X_test, y_train_val, y_test = train_test_split(
         X,
         targets,
         test_size=test_size,
         random_state=random_state,
         stratify=stratify_col,
     )
+
+    val_fraction_of_remaining = val_size / (1.0 - test_size)
+    stratify_rem = (
+        y_train_val["jobsat_tier"]
+        if "jobsat_tier" in y_train_val.columns
+        else y_train_val["y_happy"]
+    )
+    X_train, X_val, y_train, y_val = train_test_split(
+        X_train_val,
+        y_train_val,
+        test_size=val_fraction_of_remaining,
+        random_state=random_state,
+        stratify=stratify_rem,
+    )
+    return X_train, X_val, X_test, y_train, y_val, y_test

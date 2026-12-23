@@ -162,6 +162,7 @@ def split_multiselect_counts(
 def count_multiselect_items(
     series: pd.Series,
     delimiter: str = ";",
+    exclude: Iterable[str] = (),
 ) -> pd.Series:
     """Count how many items each respondent selected in a multi-select column.
 
@@ -173,6 +174,8 @@ def count_multiselect_items(
         Multi-select survey column.
     delimiter : str, default ";"
         Delimiter separating selected options.
+    exclude : Iterable[str], default ()
+        Options left out of the count (e.g. "Not applicable").
 
     Returns
     -------
@@ -180,10 +183,12 @@ def count_multiselect_items(
         Float Series with item counts per respondent.
     """
 
+    skipped = set(exclude)
+
     def _count(val: object) -> float:
         if pd.isna(val):
             return float("nan")
         parts = [p.strip() for p in str(val).split(delimiter) if p.strip()]
-        return float(len(parts))
+        return float(len([p for p in parts if p not in skipped]))
 
     return series.map(_count)

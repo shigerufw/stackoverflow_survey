@@ -143,8 +143,8 @@ def test_multiselect_topk_encoder_binary_output() -> None:
 
 
 def test_end_to_end_happiness_preprocessor_no_nans() -> None:
-    """Verify full feature engineering + split + ColumnTransformer has zero NaNs."""
-    df = _make_sample_df(30)
+    """Verify feature engineering + 3-way split + preprocessor yields zero NaNs."""
+    df = _make_sample_df(60)
     X_raw, targets = build_happiness_dataset(df)
     X_eng = engineer_happiness_features(X_raw)
 
@@ -152,16 +152,20 @@ def test_end_to_end_happiness_preprocessor_no_nans() -> None:
     assert "ai_helped_ease_job" in X_eng.columns
     assert "mean_ai_sat_score" in X_eng.columns
 
-    X_train, X_test, y_train, y_test = split_happiness_data(
-        X_eng, targets, test_size=0.2, random_state=42
+    X_train, X_val, X_test, y_train, y_val, y_test = split_happiness_data(
+        X_eng, targets, val_size=0.2, test_size=0.2, random_state=42
     )
     pre = build_happiness_preprocessor(rare_min_count=2, multiselect_top_k=3)
     X_train_t = pre.fit_transform(X_train)
+    X_val_t = pre.transform(X_val)
     X_test_t = pre.transform(X_test)
 
     assert X_train_t.shape[0] == len(X_train)
+    assert X_val_t.shape[0] == len(X_val)
     assert X_test_t.shape[0] == len(X_test)
-    assert X_train_t.shape[1] == X_test_t.shape[1]
+    assert len(X_train) + len(X_val) + len(X_test) == len(X_eng)
+    assert X_train_t.shape[1] == X_val_t.shape[1] == X_test_t.shape[1]
     assert not np.isnan(X_train_t).any()
+    assert not np.isnan(X_val_t).any()
     assert not np.isnan(X_test_t).any()
     assert len(pre.get_feature_names_out()) == X_train_t.shape[1]
