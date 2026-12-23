@@ -1,4 +1,9 @@
 # Notebooks
-Numbered by CRISP-DM phase; one notebook per phase (or several: `02a_`, `02b_`).
-Planned: `01_business_understanding`, `02_data_understanding`, `03_data_preparation`, `04_modeling`, `05_evaluation_and_communication`.
+Ordered sequentially to follow the workflow:
+1. `01_data_understanding.ipynb` — Phase 2: Data Understanding & EDA
+2. `02_data_preparation.ipynb` — Phase 3: Data Preparation & Feature Engineering
+3. `03_converging_analysis.ipynb` — Phase 3/4: Preprocessing & Model-Convergence Audit
+4. `04_modeling.ipynb` — Phase 4: Modeling, Tuning & Threshold Selection
+5. `05_evaluation.ipynb` — Phase 5: Held-Out Evaluation, Interpretability & Simulator
+
 Keep logic reusable in `src/stackoverflow_survey/` and import it here.

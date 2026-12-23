@@ -56,7 +56,7 @@
 
 ## 4. Why the Models Converge (Preprocessing Audit)
 
-> **Notebook:** [`notebooks/05_converging_analysis.ipynb`](../../notebooks/05_converging_analysis.ipynb) · **Helpers:** [`src/stackoverflow_survey/audit.py`](../../src/stackoverflow_survey/audit.py)
+> **Notebook:** [`notebooks/03_converging_analysis.ipynb`](../../notebooks/03_converging_analysis.ipynb) · **Helpers:** [`src/stackoverflow_survey/audit.py`](../../src/stackoverflow_survey/audit.py)
 
 Question: did our feature engineering discard signal, leaving every model with the same limited inputs? Each alternative was scored with 5-fold CV repeated 3 times on `X_train + X_val` (`X_test` not used). Values are mean ROC-AUC on `y_happy`; these models use their own settings, so compare rows with each other, not with the tables above.
 

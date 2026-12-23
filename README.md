@@ -4,11 +4,11 @@ Analysis of the Stack Overflow Developer Survey with the CRISP-DM process (Udaci
 ## CRISP-DM mapping
 | Phase | Docs | Notebook |
 |---|---|---|
-| 1 Business understanding | `docs/crisp-dm/01-*` | `notebooks/01_*` |
-| 2 Data understanding | `docs/crisp-dm/02-*` | `notebooks/02_*` |
-| 3 Data preparation | `docs/crisp-dm/03-*` | `notebooks/03_*` |
-| 4 Modeling | `docs/crisp-dm/04-*` | `notebooks/04_*` |
-| 5 Evaluation | `docs/crisp-dm/05-*` | `notebooks/05_*` |
+| 1 Business understanding | `docs/crisp-dm/01-*` | — |
+| 2 Data understanding | `docs/crisp-dm/02-*` | `notebooks/01_data_understanding.ipynb` |
+| 3 Data preparation | `docs/crisp-dm/03-*` | `notebooks/02_data_preparation.ipynb` |
+| 4 Modeling & convergence audit | `docs/crisp-dm/04-*` | `notebooks/03_converging_analysis.ipynb`, `notebooks/04_modeling.ipynb` |
+| 5 Evaluation | `docs/crisp-dm/05-*` | `notebooks/05_evaluation.ipynb` |
 | 6 Deployment / communication | `docs/crisp-dm/06-*` | blog post / report |
 
 ## Structure

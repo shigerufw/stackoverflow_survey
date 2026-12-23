@@ -1,6 +1,6 @@
 # Phase 2: Data Understanding (CRISP-DM)
 
-> **Notebook:** [`notebooks/02_data_understanding.ipynb`](../../notebooks/02_data_understanding.ipynb)  
+> **Notebook:** [`notebooks/01_data_understanding.ipynb`](../../notebooks/01_data_understanding.ipynb)  
 > **Data Loader Module:** [`src/stackoverflow_survey/data.py`](../../src/stackoverflow_survey/data.py) ([`tests/test_data.py`](../../tests/test_data.py) — 5/5 passing)  
 > **Raw Dataset:** `data/raw/2026/survey_results_public.csv` (SHA-256 verified) & `survey_results_schema.csv`
 
