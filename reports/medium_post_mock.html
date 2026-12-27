@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi, How Happy Are You? — Medium Mock Preview</title>
+  <style>
+    :root {
+      --text: #242424;
+      --muted: #6b6b6b;
+      --border: #ececec;
+      --accent: #1a8917;
+      --bg-subtle: #f9f9f9;
+      --serif: Charter, "Bitstream Charter", Georgia, Cambria, "Times New Roman", Times, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--sans);
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    article {
+      max-width: 720px;
+      margin: 44px auto 96px;
+      padding: 0 24px;
+    }
+    .kicker {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--sans);
+      font-size: 42px;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-family: var(--sans);
+      font-size: 21px;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 400;
+      margin: 0 0 28px;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      margin-bottom: 32px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--sans);
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #242424;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .byline-meta {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .byline-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .byline-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h2 {
+      font-family: var(--sans);
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      margin: 44px 0 14px;
+      font-weight: 700;
+    }
+    h3 {
+      font-family: var(--sans);
+      font-size: 20px;
+      line-height: 1.35;
+      margin: 32px 0 10px;
+      font-weight: 600;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.65;
+      margin: 0 0 22px;
+      letter-spacing: -0.003em;
+    }
+    ul, ol {
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 0 0 24px;
+      padding-left: 26px;
+    }
+    li { margin-bottom: 10px; }
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: #b5b5b5;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.82em;
+      background: #f2f2f2;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    blockquote {
+      margin: 28px 0;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid var(--text);
+      font-size: 19px;
+      line-height: 1.6;
+      color: #3d3d3d;
+      font-style: italic;
+    }
+    figure {
+      margin: 34px -24px;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+    figcaption {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: 10px;
+      padding: 0 24px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 28px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text);
+    }
+    tr:hover td { background: #fcfcfc; }
+    .section-dots {
+      text-align: center;
+      font-size: 24px;
+      color: var(--muted);
+      margin: 36px 0;
+      letter-spacing: 0.25em;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-family: var(--sans);
+    }
+    .tag {
+      background: #f2f2f2;
+      color: var(--text);
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      .subtitle { font-size: 18px; }
+      p { font-size: 18px; }
+      figure { margin: 28px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Medium</div>
+    <div class="badge">Local Draft Preview &middot; ~13 min read</div>
+  </header>
+  <article>
+    <div class="kicker">DATA SCIENCE · 2026 DEVELOPER SURVEY</div>
+    <h1>Hi, How Happy Are You?</h1>
+    <p class="subtitle">Everyone talked about AI in the 2026 Stack Overflow Developer Survey. I went back into the raw data to ask a quieter question: why are only 22% of developers happy at work?</p>
+    <div class="byline">
+      <div class="avatar">FW</div>
+      <div class="byline-meta">
+        <div class="byline-name">Fernando Shigeru Wakabayashi</div>
+        <div class="byline-sub">Stack Overflow 2026 Developer Survey Analysis &middot; ~13 min read</div>
+      </div>
+    </div>
+    <p>Every year, the <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey</a> lands in our feeds and sets off the same round of hot takes. Which language won? Which framework is fading? How much are engineers making?</p><p>In 2026, the official report had an obvious headline: AI stopped being an experiment. Across <strong>30,903 respondents in 169 countries</strong>, <strong>73%</strong> now use AI coding assistants or agents every day. <strong>62%</strong> view AI tools favorably, though nearly half (<strong>48%</strong>) only trust the output when they can verify it easily. Meanwhile, solo developers and freelancers (the "company of one") more than doubled in a single year, jumping from <strong>4% to 10.5%</strong>.</p><p>Those are genuinely useful findings, especially around AI adoption and independent work.</p><p>Yet while reading the official chapters, I kept coming back to a quieter number sitting in the work section. Despite faster tools and wider autonomy, job satisfaction fell again. Out of <strong>18,876 developers</strong> who rated their job satisfaction from 0 to 10, only <strong>22.2%</strong> landed in the Happy tier (9 or 10), down from <strong>24.5%</strong> in 2025. Another <strong>45.1%</strong> sat in the middle ("Complacent," scores 7–8), and <strong>32.6%</strong> were outright Not Happy (0–6). Nearly one in ten complacent developers (<strong>9.9%</strong>) even cited <em>"AI automating the challenging parts of my job."</em></p><p>The official report covers the mainstream tech trends well, especially AI. What it leaves mostly unexplored is how people actually feel about their work and what separates the happy fifth from everyone else.</p><p>So I downloaded the <a href="https://github.com/StackExchange/Survey/tree/main/packages/archive/2026" target="_blank" rel="noopener noreferrer">public 2026 dataset</a> (<code>30,903</code> rows, <code>212</code> columns, <code>467</code> technologies) and ran a full study following the <strong>CRISP-DM</strong> process: exploring the data, testing counterintuitive hypotheses, training and auditing six machine learning models, building a counterfactual "Happiness Simulator," and serving the final model with FastAPI.</p><p>Here is what the data showed, along with two traps it nearly caught me in.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>Before Any Machine Learning: Four Surprises in the 2026 Data</h2><p>Before training a single model, I checked our local CSV against seven published benchmarks on <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">survey.stackoverflow.co/2026</a>. Every one matched to 0.0 percentage points. I also checked survey drop-off: <code>30,903</code> people answered demographics, <code>18,876</code> rated job satisfaction, <code>13,507</code> shared pay, and <code>10,877</code> reported daily AI usage. Median work experience barely moved between responders and non-responders (<code>13.0</code> vs. <code>12.0</code> years), so the drop-off was mild.</p><p>For salary comparisons, I filtered to active employed or self-employed coders reporting between <code>$1,000</code> and <code>$500,000</code> USD (<code>n = 12,023</code>, median <strong>$85,096</strong>). Because salaries are right-skewed, I used rank-based tests (<strong>Mann-Whitney U</strong> for two groups, <strong>Chi-Square</strong> for category links, and <strong>Spearman rank correlation</strong> <em>&rho;</em> for monotonic trends) plus a <code>log1p</code> transform (<code>ln(1 + x)</code>) so percentage jumps behave evenly.</p><p>Four patterns stood out right away.</p><h3>1. Big companies pay more; small ones feel better</h3><p>If you only looked at paychecks, joining a 10,000+ employee company looks like an easy win. Median pay climbs steadily with company size, from <strong>$60,000</strong> for solo developers (<code>n = 633</code>) to <strong>$109,612</strong> at 10,000+ employee enterprises (<code>n = 1,866</code>, Mann-Whitney U <em>p</em> = 6.17 &times; 10<sup>&minus;39</sup>).</p><p>Happiness moves the other way.</p><figure><img src="figures/eda_03_orgsize_pay_vs_happiness.png" alt="The Autonomy vs. Paycheck Trade-Off across organization sizes" loading="lazy"><figcaption>Median pay rises from $60k solo to $109.6k at 10,000+ person companies, while the share of Happy developers drops in half from 35.2% to 17.5%.</figcaption></figure><p>Solo developers earn roughly 45% less at the median, yet <strong>35.2%</strong> report being Happy, twice the <strong>17.5%</strong> rate at mega-corps. Across all company sizes, organization size correlates positively with pay (<em>&rho;</em> = +0.221) and negatively with job satisfaction (<em>&rho;</em> = &minus;0.082).</p><h3>2. Senior engineers like AI more than juniors do</h3><p>You might expect early-career developers to be the biggest AI fans. The 2026 data says the opposite (<em>&chi;</em><sup>2</sup> = 249.26, <em>p</em> = 9.47 &times; 10<sup>&minus;54</sup>).</p><figure><img src="figures/eda_04_seniority_ai_paradox.png" alt="The Seniority-AI Paradox and daily AI usage pay gap" loading="lazy"><figcaption>AI favorability rises steadily with experience, from 53.3% among 1–5 year developers to 69.5% among veterans with 16+ years, and heavy daily AI users earn 19.2% more at the median.</figcaption></figure><p>Only <strong>53.3%</strong> of developers with 1–5 years of experience view AI favorably, compared with <strong>69.5%</strong> of veterans with 16+ years. Early-career engineers are also less willing to trust AI on important decisions (<strong>4%</strong> vs. <strong>6.6%</strong>). That fits the official survey's trust finding: experienced engineers have stronger mental models for spotting when an AI tool is subtly wrong. Meanwhile, heavy daily AI users (<code>4+ hrs/day</code>) earn a median <strong>$94,394</strong> versus <strong>$79,160</strong> for occasional users, a <strong>19.2%</strong> gap.</p><h3>3. Hybrid work lands in an awkward middle</h3><p><strong>Remote</strong> developers (<code>n = 4,352</code>) lead both median pay (<strong>$96,669</strong>, 62% above In-Person's <strong>$59,578</strong>) and happiness (<strong>23.6%</strong> Happy). Developers whose employers give them true flexibility (<strong>"Your choice"</strong>) post the highest average satisfaction score (<strong>7.09</strong> out of 10).</p><p><strong>Hybrid</strong> workers finish last on happiness: <strong>17.8%</strong> for flexible hybrid and <strong>18.7%</strong> for in-person-leaning hybrid, trailing even full In-Person (<strong>22.1%</strong>). Half-measures appear to inherit commuting friction without full remote freedom.</p><h3>4. Collecting languages plateaus fast, and human friction beats salary</h3><p>Learning more programming languages helps early on. Median pay rises from <strong>$76,766</strong> (1–2 languages) to <strong>$85,251</strong> (3–4 languages), then flattens completely (<code>$85,296</code> even for 10+ languages; <em>&rho;</em> = +0.036). Career track showed a similar surprise: <strong>Senior/Staff ICs</strong> (<code>$98,418</code>) earn within 4% of <strong>People Managers</strong> (<code>$102,355</code>), while <strong>Player-Coaches</strong> who both code and manage are the happiest track of all (<strong>26.8%</strong> Happy).</p><p>On numeric and ordinal correlations with <code>JobSat</code>, <strong>AI sentiment</strong> (<em>&rho;</em> = +0.209) was more than <strong>2.3× stronger</strong> than <strong>log salary</strong> (<em>&rho;</em> = +0.089). On workplace friction (<code>JobDifficulty</code>), reporting <em>"Lack of support from teammates, managers, or mentors"</em> dragged average satisfaction down to <strong>6.00</strong> (<strong>10.7%</strong> Happy, <strong>49.6%</strong> Not Happy), compared with <strong>8.13</strong> (<strong>42.1%</strong> Happy) when nothing had made work harder in the past six months.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>How We Built the Model (and Two Traps We Caught)</h2><p>Single-variable charts can mislead when factors overlap. Do solo developers feel happier because of autonomy, or because they have 19 years of median experience? Does pay look weak only because geography confounds it?</p><p>To untangle those effects, I framed a binary classification task on all <strong>18,876</strong> respondents who answered <code>JobSat</code>: predicting whether a developer is <strong>Happy (<code>JobSat >= 9</code>, 22.25% of the sample)</strong>.</p><p>Before fitting a single algorithm, data preparation paid for itself twice by catching two sneaky traps.</p><h3>Trap 1: The column that cheated</h3><p>During feature screening, <code>JobSatComplacent</code> showed an absurdly strong signal. A crosstab revealed why: all <strong>8,312</strong> non-null values in <code>JobSatComplacent</code> exist <em>exclusively</em> when <code>JobSat</code> is 7 or 8, with zero rows for 0–6 or 9–10. It was a follow-up question shown only to complacent respondents. Leaving it in would have let any model cheat while learning nothing real. I dropped it immediately, along with <code>ResponseId</code>, raw <code>Compensation</code>/<code>Currency</code>, and six 100%-empty matrix columns.</p><h3>Trap 2: Skip-logic masquerading as an AI signal</h3><p>A subtler bug appeared in the conditional AI follow-up questions (<code>JobEaseAI_<em></code> and <code>JobDifficultyAI_</em></code>, 80–94% empty). Having a non-null answer there shifted <code>JobSat</code> by <code>+0.48</code> to <code>+0.51</code> points, which looked like AI boosting happiness. Checking the survey's branching logic told a different story: those questions were only <em>asked</em> if a developer first picked a reason in <code>JobEase</code> or <code>JobDifficulty</code>. Among people actually asked the follow-up, answering "Yes, AI helped" versus "No, AI was not a reason" produced almost the same happiness rate (<strong>26.3%</strong> vs. <strong>25.7%</strong>). Fixing our engineered flags (<code>ai_helped_ease_job</code>, <code>ai_caused_job_difficulty</code>) to trigger only on explicit <code>"Yes"</code> answers removed that phantom boost.</p><h3>Keeping the experiment honest</h3><p>After confirming zero residual leakage (the highest single-feature ROC-AUC across all 263 final features was <code>0.5774</code>), I used a strict <strong>60 / 20 / 20 stratified split</strong> preserving identical Happy, Complacent, and Not Happy proportions in every slice:</p><ul><li><code>X_train</code> (<code>11,325</code> rows, 60%) to fit all preprocessing and models.</li><li><code>X_val</code> (<code>3,775</code> rows, 20%) to compare models, tune hyperparameters, and select the decision threshold.</li><li><code>X_test</code> (<code>3,776</code> rows, 20%) kept completely sealed until final evaluation.</li></ul><p>Every transformation (median imputation with missingness indicators, standard scaling, grouping rare categories under 50 rows into <code>"Other"</code>, and Top-K encoding for multi-select tech lists) lived inside a single scikit-learn <code>ColumnTransformer</code> fit strictly on <code>X_train</code>. Because skipping a question can itself carry signal (non-reporters of <code>ConvertedCompYearly</code> are <code>+3.3 pp</code> happier overall, partly because freelancers report salary less often), we kept binary indicators like <code>reported_compensation</code> and <code>uses_ai_daily</code>.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>Six Models, One Surprising Ceiling</h2><p>With a <strong>22.25%</strong> positive class, raw accuracy misleads. A <code>Dummy</code> classifier that guesses "Not Happy" for everyone gets <strong>77.75% accuracy</strong> while catching <strong>0% of happy developers</strong>.</p><p>Instead, we trained every model with <code>class_weight="balanced"</code> (penalizing missed Happy developers proportionally more) and judged them on <strong>ROC-AUC</strong> (how well the model ranks Happy above Not Happy) and <strong>PR-AUC</strong> (how well it finds the 22.25% minority without drowning in false alarms).</p><p>We benchmarked six model families on <code>X_train</code> (5-fold cross-validation) and <code>X_val</code>, timing every run:</p><figure><img src="figures/model_01_cv_comparison_and_time.png" alt="6-Model Benchmark on y_happy comparing Validation vs 5-Fold CV ROC-AUC and Training Time" loading="lazy"><figcaption>All five real model families converge tightly around 0.71–0.72 ROC-AUC, well above the 0.50 Dummy baseline, while training in under 1.2 seconds.</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Model</th><th>Val ROC-AUC (<code>X_val</code>)</th><th>5-Fold CV ROC-AUC (<code>X_train</code>)</th><th>Val PR-AUC</th><th>Val F1</th><th>Fit Time</th></tr></thead><tbody><tr><td><strong>LogisticRegression</strong></td><td>0.7216</td><td>0.7068 ± 0.0185</td><td>0.4125</td><td>0.4635</td><td>0.19s</td></tr><tr><td><strong>XGBoost</strong></td><td>0.7163</td><td>0.7110 ± 0.0131</td><td>0.4087</td><td>0.4628</td><td>0.38s</td></tr><tr><td><strong>HistGradientBoosting</strong></td><td>0.7161</td><td>0.7066 ± 0.0182</td><td>0.4085</td><td>0.4553</td><td>0.84s</td></tr><tr><td><strong>LightGBM</strong></td><td>0.7156</td><td>0.7087 ± 0.0207</td><td>0.4104</td><td>0.4516</td><td>1.18s</td></tr><tr><td><strong>RandomForest</strong></td><td>0.7155</td><td>0.7081 ± 0.0199</td><td>0.4097</td><td>0.4062</td><td>0.49s</td></tr><tr><td><strong>Dummy (Majority)</strong></td><td>0.5000</td><td>0.5000 ± 0.0000</td><td>0.2225</td><td>0.0000</td><td>0.15s</td></tr></tbody></table></div><p>After regularization tuning on <code>X_val</code>, <strong>LightGBM (<code>leaves=15, min_child=40</code>)</strong> edged into first at <strong>0.7267</strong> validation ROC-AUC (optimal F1 threshold <strong>0.49</strong>), right next to <strong>Logistic Regression (<code>alpha=30</code>)</strong> at <strong>0.7251</strong>. Statistically that <code>0.0016</code> gap is a tie, which let us keep <code>LightGBM</code> as our primary predictor and <code>LogReg</code> as a transparent companion for directional odds ratios.</p><h3>Why did every model stop around 0.72?</h3><p>When five different algorithms hit the same ceiling, it is worth checking whether feature engineering discarded signal. I ran a <strong>convergence audit</strong> (3×5-fold CV on <code>X_train + X_val</code>, leaving <code>X_test</code> untouched). Passing all <strong>2,213 raw, unengineered survey columns</strong> into LightGBM added less than <code>0.01</code> ROC-AUC (<code>0.7294</code> vs. <code>0.7206</code>) and hurt Logistic Regression (<code>0.6792</code>). A continuous regression on the 0–10 <code>JobSat</code> score explained only <strong>~19%</strong> of its variance.</p><p>Preprocessing was not the bottleneck. Human happiness is noisy: a survey cannot see your morning commute, your personal life, or a rough meeting yesterday. Encouragingly, a <strong>structural-only ablation</strong> (dropping <code>JobEase</code>, <code>JobDifficulty</code>, and AI friction flags) still held <code>0.671–0.679</code> validation ROC-AUC, keeping about <strong>80% of lift above random</strong>, and a companion burnout model (<code>y_unhappy = JobSat <= 6</code>) reached <code>0.7297</code> ROC-AUC.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>Opening the Sealed Test Set: How Accurate Is the Model?</h2><p>With <code>LightGBM (leaves=15, min_child=40)</code> refit on <code>X_train + X_val</code> (<code>15,100</code> rows in <code>1.06</code> seconds) and the threshold locked at <code>0.49</code>, we opened the untouched <strong>3,776-developer test set (<code>X_test</code> / <code>y_test</code>)</strong> once.</p><figure><img src="figures/eval_01_test_roc_pr_cm_calibration.png" alt="Held-Out Test ROC, Precision-Recall, Confusion Matrix, and Calibration" loading="lazy"><figcaption>On the untouched 3,776-developer test set, LightGBM reaches 0.7179 ROC-AUC and 0.4271 PR-AUC, catching 64.8% of Happy developers (544 of 840).</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Model (<code>X_test</code>, <code>n = 3,776</code>)</th><th>Threshold</th><th>Test ROC-AUC</th><th>Test PR-AUC</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><td><strong>LightGBM (<code>leaves=15, min_child=40</code>)</strong></td><td>0.49</td><td><strong>0.7179</strong></td><td><strong>0.4271</strong></td><td>0.6597</td><td><strong>0.3549</strong></td><td><strong>0.6476</strong></td><td><strong>0.4585</strong></td></tr><tr><td><strong>LogReg (<code>alpha=30</code>)</strong></td><td>0.50</td><td>0.7102</td><td>0.4139</td><td>0.6541</td><td>0.3487</td><td>0.6393</td><td>0.4513</td></tr><tr><td><strong>Dummy (Majority)</strong></td><td>0.50</td><td>0.5000</td><td>0.2225</td><td>0.7775</td><td>0.0000</td><td>0.0000</td><td>0.0000</td></tr></tbody></table></div><p>Held-out ROC-AUC (<strong>0.7179</strong>) matched our 5-fold cross-validation mean (<strong>0.7174 ± 0.0177</strong>) almost to the fourth decimal place. PR-AUC nearly doubled the Dummy baseline (<strong>0.4271</strong> vs. <strong>0.2225</strong>), catching <strong>544 of 840 Happy developers</strong> (<code>64.8%</code> Recall), with <code>LogReg</code> close behind at <code>0.7102</code>.</p><p>Two caveats showed up in diagnostics:</p><ol><li>Because <code>class_weight="balanced"</code> up-weights the 22.25% class during training, raw outputs average <code>0.4356</code> instead of <code>0.2225</code> (<code>Brier = 0.2042</code>). The reliability curve rises smoothly, so the ranking is trustworthy, and post-hoc Platt or isotonic scaling can align the mean if exact probabilities are needed.</li><li>Performance held steady across <code>WorkSetting</code> (<code>Remote</code> <code>0.7424</code> AUC, <code>In-person</code> <code>0.7287</code>, <code>Hybrid in-person leaning</code> <code>0.6514</code>) and <code>TechBudget</code> (<code>0.6678–0.7269</code>), but dipped to <code>0.5931</code> on pure <strong>People Managers</strong> (<code>n = 107</code>, 2.8% of the test set), a small cohort whose daily work differs from coding ICs.</li></ol><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>What Actually Drives Developer Happiness?</h2><p>To see which features matter most and in which direction, I combined three interpretability tools on <code>X_test</code>: <strong>Permutation Importance</strong> (shuffling one survey feature at a time across 10 repeats to measure <code>LightGBM</code>'s ROC-AUC drop), <strong>LogReg Odds Ratios</strong> (<code>OR > 1</code> lifts happiness odds; <code>OR < 1</code> lowers them), and <strong>1D Partial Dependence Plots (PDPs)</strong>.</p><figure><img src="figures/eval_03_feature_importance_and_logodds.png" alt="Top 15 Permutation Importance and Directional Log-Odds" loading="lazy"><figcaption>Held-out permutation importance (left) and LogReg log-odds (right) show that daily work ease/difficulty and engineering budget health outweigh salary and tech stack.</figcaption></figure><p>Three features sit far ahead of everything else:</p><ol><li><strong><code>JobEase</code> (<code>+0.0479</code> ROC-AUC drop):</strong> What made work <em>easier</em> in the past six months.</li><li><strong><code>JobDifficulty</code> (<code>+0.0345</code>):</strong> What made work <em>harder</em> in the past six months.</li><li><strong><code>TechBudget</code> (<code>+0.0197</code>):</strong> Whether engineering budgets grew (<code>30.6%</code> Happy), stayed flat (<code>24.6%</code>), or shrank (<code>14.0%</code>).</li></ol><p>Only behind that trio do <strong><code>Country</code></strong> (<code>+0.0062</code>), <strong><code>work_exp</code></strong> (<code>+0.0055</code>), <strong><code>log_comp_usd</code></strong> (<code>+0.0047</code>), <strong><code>ai_sentiment_ord</code></strong> (<code>+0.0037</code>), <strong><code>org_size_ord</code></strong> (<code>+0.0037</code>), <strong><code>Role</code></strong> (<code>+0.0037</code>), and <strong><code>mean_ai_sat_score</code></strong> (<code>+0.0034</code>) appear. Specific languages or cloud platforms barely move the needle once workplace conditions are known.</p><p>Directional odds ratios make the picture concrete. Reporting <em>"Nothing has made my job harder"</em> (<code>OR = 1.90</code>), <em>"Supportive teammates, managers, or mentors"</em> (<code>OR = 1.67</code>), an <strong>Increased</strong> tech budget (<code>OR = 1.47</code>), independent contractor/freelancer status (<code>OR = 1.36</code>), and <em>"Enough time, staffing, or resources"</em> (<code>OR = 1.36</code>) push happiness up. Reporting <em>"Nothing has made my job easier"</em> (<code>OR = 0.49</code>), <em>"Lack of support from teammates or managers"</em> (<code>OR = 0.57</code>), <em>"Leadership activity or organizational changes"</em> (<code>OR = 0.62</code>), front-end developer role (<code>OR = 0.66</code>), and a <strong>Decreased</strong> tech budget (<code>OR = 0.68</code>) pull it down.</p><p>Partial dependence curves on <code>X_test</code> echoed the same ordering: sweeping <code>mean_ai_sat_score</code> from <code>-2</code> to <code>+2</code> shifted average predicted scores by <strong><code>+13.2 pp</code></strong>, compensation from <code>$20k</code> to <code>$300k</code> shifted them by <strong><code>+10.3 pp</code></strong>, AI sentiment added <strong><code>+7.5 pp</code></strong>, and smaller org sizes added <strong><code>+4.9 pp</code></strong>.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>The 2026 Developer Happiness Simulator</h2><p>To turn those weights into concrete trade-offs, I built a counterfactual <strong>"What-If" Simulator</strong>. Starting from a single <strong>Baseline Persona</strong> (the median/mode developer in <code>X_train + X_val</code>, whose mode answers include <em>"Nothing has made my job easier"</em> and <em>"Unclear priorities or requirements"</em>), <code>LightGBM</code> predicts a <strong>19.1%</strong> happiness score (<code>Not Happy</code>).</p><p>Changing one realistic set of workplace levers at a time produced a sharp contrast:</p><figure><img src="figures/eval_05_happiness_simulator.png" alt="The 2026 Developer Happiness Simulator" loading="lazy"><figcaption>Counterfactual scenarios scored by the locked LightGBM model: supportive teammates and clear priorities lift the predicted score by +54.6 pp, nearly 19× the +2.9 pp lift from a pure $250k raise alone.</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Predicted Score</th><th>Shift vs. Baseline</th><th>Predicted Class (<code>thr = 0.49</code>)</th></tr></thead><tbody><tr><td><strong>Baseline Persona</strong> (Median/Mode 2026 Dev)</td><td>19.1%</td><td>0.0 pp</td><td>Not Happy</td></tr><tr><td>1. Pure Pay Raise (<code>$250k USD</code> alone)</td><td>22.0%</td><td>+2.9 pp</td><td>Not Happy</td></tr><tr><td>2. Growing Tech Budget + Very Flexible Work</td><td>24.9%</td><td>+5.8 pp</td><td>Not Happy</td></tr><tr><td>3. AI Enthusiast (Very Favorable + High AI Sat)</td><td>25.9%</td><td>+6.7 pp</td><td>Not Happy</td></tr><tr><td>4. Going Solo ("Company of One" + Remote)</td><td>29.0%</td><td>+9.8 pp</td><td>Not Happy</td></tr><tr><td>5. Supportive Team + No Major Job Friction</td><td><strong>73.7%</strong></td><td><strong>+54.6 pp</strong></td><td><strong>Happy</strong></td></tr><tr><td>6. "Thriving 2026 Workplace" (Team + Budget + AI + Flex)</td><td><strong>81.4%</strong></td><td><strong>+62.3 pp</strong></td><td><strong>Happy</strong></td></tr><tr><td>7. "Burnout Trap" (Unclear Priorities + Cut Budget + In-Person + Unfav AI)</td><td>10.4%</td><td>-8.7 pp</td><td>Not Happy</td></tr></tbody></table></div><p>Giving our baseline developer a <strong>$250,000 salary</strong> while leaving daily friction intact nudged the score by just <strong>+2.9 percentage points</strong> (<code>19.1% → 22.0%</code>). Replacing that friction with <strong>supportive teammates and no major job obstacles</strong> lifted it by <strong>+54.6 percentage points</strong> (<code>19.1% → 73.7%</code>), flipping the prediction to <strong>Happy</strong>, nearly <strong>19×</strong> the lift of pay alone. Adding a growing budget, flexible work, and positive AI experience reached <strong>81.4%</strong> (<code>+62.3 pp</code>), while the <strong>Burnout Trap</strong> fell to <strong>10.4%</strong> (<code>-8.7 pp</code>).</p><blockquote><strong>Correlation vs. causation:</strong> A survey model measures <em>observational associations</em>, not randomized experiments. A <code>+54.6 pp</code> shift means developers with supportive teams and clear priorities are far more likely to be Happy in the 2026 survey, not that changing one factor in isolation guarantees that exact lift.</blockquote><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>Taking the Model Out of the Notebook</h2><p>To make the model easy to test outside a notebook, I packaged the locked <code>LightGBM</code> pipeline, <code>0.49</code> threshold, <code>baseline_persona</code>, valid category options, and library version stamps into a self-contained <code>joblib</code> bundle (<code>561.9 KB</code>, git-ignored and regenerable from the raw CSV in ~2 seconds via <code>python -m stackoverflow_survey.serving</code>).</p><p>On top of that bundle sits a lightweight <strong>FastAPI</strong> service (<code>GET /health</code>, <code>GET /schema</code>, <code>POST /predict</code>). Callers only send the fields they want to customize (for example, <code>{"annual_comp_usd": 150000, "TechBudget": "Increased"}</code>), and omitted fields inherit the baseline persona automatically. Live HTTP checks inside our deployment notebook matched Phase 5 to four decimals (<code>19.13%</code> → <code>73.68%</code> → <code>81.42%</code>) at roughly <strong>10 milliseconds per request</strong>, backed by <strong>32 passing <code>pytest</code> unit tests</strong>.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>So, How Happy Are You?</h2><p>It is easy to get swept up in the headline trends of a developer survey: new AI agents, shifting frameworks, rising solo rates. Those trends matter, and the 2026 official report documents them well.</p><p>When you step back and ask what actually makes engineers glad to open their laptops on a Monday morning, the answer is plain. AI tools and strong compensation help, especially when senior developers know how to steer them. Neither one rescues a developer stuck in unclear priorities, leadership churn, shrinking budgets, or an unsupportive team.</p><p>If you want to inspect all seven notebooks (<code>01</code> through <code>07</code>), reproduce every chart, or spin up the FastAPI Happiness Simulator locally to test your own scenario, the full repository is open on GitHub: <strong><a href="https://github.com/shigerufw/stackoverflow_survey" target="_blank" rel="noopener noreferrer">github.com/shigerufw/stackoverflow_survey</a></strong>.</p><div class="section-dots">&middot;&nbsp;&nbsp;&middot;&nbsp;&nbsp;&middot;</div><h2>References & Further Reading</h2><ul><li><strong>Official 2026 Results Portal:</strong> Stack Overflow, <em>2026 Developer Survey</em> — <a href="https://survey.stackoverflow.co/2026" target="_blank" rel="noopener noreferrer">https://survey.stackoverflow.co/2026</a></li><li><strong>Official 2026 Public Dataset Archive:</strong> Stack Exchange Inc., <em>Survey 2026 Public CSV & Schema</em> — <a href="https://github.com/StackExchange/Survey/tree/main/packages/archive/2026" target="_blank" rel="noopener noreferrer">https://github.com/StackExchange/Survey/tree/main/packages/archive/2026</a> <em>(Licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> and <a href="https://opendatacommons.org/licenses/dbcl/1-0/" target="_blank" rel="noopener noreferrer">DbCL 1.0</a>)</em></li><li><strong>Project Repository, Notebooks & FastAPI Service:</strong> Fernando Shigeru Wakabayashi, <em>Stack Overflow 2026 Developer Survey Analysis</em> — <a href="https://github.com/shigerufw/stackoverflow_survey" target="_blank" rel="noopener noreferrer">https://github.com/shigerufw/stackoverflow_survey</a></li><li><strong>CRISP-DM Methodology:</strong> Chapman, P. et al. (2000), <em>CRISP-DM 1.0: Step-by-step data mining guide</em></li><li><strong>LightGBM:</strong> Ke, G. et al. (2017), <em>LightGBM: A Highly Efficient Gradient Boosting Decision Tree</em>, NeurIPS</li><li><strong>Model Interpretability:</strong> scikit-learn Documentation — <a href="https://scikit-learn.org/stable/modules/permutation_importance.html" target="_blank" rel="noopener noreferrer">Permutation Feature Importance</a> and <a href="https://scikit-learn.org/stable/modules/partial_dependence.html" target="_blank" rel="noopener noreferrer">Partial Dependence Plots</a></li><li><strong>API Serving:</strong> Tiangolo, <em>FastAPI Documentation</em> — <a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener noreferrer">https://fastapi.tiangolo.com</a></li></ul>
+    <div class="tags"><span class="tag">Data Science</span><span class="tag">Software Engineering</span><span class="tag">Machine Learning</span><span class="tag">Developer Experience</span><span class="tag">Artificial Intelligence</span></div>
+  </article>
+</body>
+</html>
